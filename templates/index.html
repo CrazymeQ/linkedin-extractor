@@ -1,0 +1,121 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>LinkedIn Job Finder</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}
+body{font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;background:#f3f2ef;margin:0;color:#1d2226}
+.wrap{max-width:760px;margin:0 auto;padding:28px 16px 60px}
+h1{margin:0;font-size:28px}.sub{color:#555;margin:4px 0 22px}
+.card{background:#fff;border-radius:12px;padding:22px;box-shadow:0 1px 4px #0002;margin-bottom:16px}
+.step{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;margin-bottom:10px}
+.step b{background:#0a66c2;color:#fff;border-radius:50%;width:28px;height:28px;display:grid;place-items:center;font-size:15px}
+input[type=text]{width:100%;padding:12px;border:1.5px solid #bbb;border-radius:8px;font:inherit}
+input[type=text]:focus{outline:none;border-color:#0a66c2}
+.hint{color:#6a6a6a;font-size:14px;margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{border:1.5px solid #0a66c2;color:#0a66c2;background:#fff;border-radius:20px;padding:5px 14px;cursor:pointer;font-size:14px;user-select:none}
+.chip.on{background:#0a66c2;color:#fff}
+.chip.tag{background:#e8f3ff;border-color:#e8f3ff;color:#0a66c2}.chip.tag:after{content:" ×";font-weight:700}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;padding:12px;border:1.5px solid #ddd;border-radius:10px;cursor:pointer}
+.opt.on{border-color:#0a66c2;background:#f0f7ff}.opt input{margin-top:5px}
+.opt small{display:block;color:#666}
+details summary{cursor:pointer;font-weight:600;color:#0a66c2}
+details .grp{margin-top:14px}details .grp>div:first-child{font-weight:600;margin-bottom:4px}
+.big{background:#0a66c2;color:#fff;border:0;padding:15px;border-radius:30px;font:700 18px inherit;cursor:pointer;width:100%}
+.big:hover{background:#004182}.big:disabled{background:#999;cursor:wait}
+.btn2{background:#fff;color:#0a66c2;border:1.5px solid #0a66c2;padding:9px 20px;border-radius:24px;font:600 15px inherit;cursor:pointer}
+.bar{height:10px;background:#e1e1e1;border-radius:5px;overflow:hidden;margin:14px 0}
+.bar i{display:block;height:100%;background:#0a66c2;width:5%;transition:width .4s}
+.bar.spin i{animation:s 1.6s infinite ease-in-out;width:30%}@keyframes s{0%{margin-left:-30%}100%{margin-left:100%}}
+.ok{color:#057642;font-weight:700;font-size:20px}.err{color:#b24020}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:12px}
+td,th{padding:8px 6px;border-bottom:1px solid #eee;text-align:left;vertical-align:top}
+a{color:#0a66c2}.foot{text-align:center;margin-top:24px;color:#888;font-size:13px}
+.link{background:none;border:0;color:#888;text-decoration:underline;cursor:pointer;font:inherit}
+</style></head><body><div class="wrap">
+<h1>LinkedIn Job Finder</h1>
+<div class="sub">Find jobs on LinkedIn and get them in a spreadsheet. No login needed. Just answer 3 quick questions.</div>
+
+<div class="card"><div class="step"><b>1</b>What job are you looking for?</div>
+<input type="text" id="kw" placeholder="Type a job title and press Enter, e.g. Product Manager" autocomplete="off">
+<div class="chips" id="tags"></div>
+<div class="hint">You can add several titles. Each one is searched separately.</div></div>
+
+<div class="card"><div class="step"><b>2</b>Where?</div>
+<input type="text" id="loc" placeholder="City or country, e.g. Mumbai, India, United States">
+<div class="chips" id="locchips"></div>
+<div class="hint">Leave empty to search worldwide.</div></div>
+
+<div class="card"><div class="step"><b>3</b>How many jobs do you want?</div>
+<div class="opts" id="size">
+<label class="opt"><input type="radio" name="sz" value="1"><span><b>A quick look</b><small>About 25 jobs per title. Takes under a minute.</small></span></label>
+<label class="opt on"><input type="radio" name="sz" value="3" checked><span><b>A good amount</b><small>About 75 jobs per title. Takes a few minutes.</small></span></label>
+<label class="opt"><input type="radio" name="sz" value="8"><span><b>As many as possible</b><small>About 200 jobs per title. Can take 10+ minutes.</small></span></label>
+</div></div>
+
+<div class="card"><details><summary>More options (optional)</summary>
+<div class="grp"><div>Posted</div><div class="chips" data-single="posted">
+<span class="chip on" data-v="">Any time</span><span class="chip" data-v="r86400">Last 24 hours</span><span class="chip" data-v="r604800">Last week</span><span class="chip" data-v="r2592000">Last month</span></div></div>
+<div class="grp"><div>Type of job <span class="hint">(pick any, or none)</span></div><div class="chips" data-multi="jt">
+<span class="chip" data-v="F">Full-time</span><span class="chip" data-v="P">Part-time</span><span class="chip" data-v="C">Contract</span><span class="chip" data-v="T">Temporary</span><span class="chip" data-v="I">Internship</span></div></div>
+<div class="grp"><div>Where you work</div><div class="chips" data-multi="wt">
+<span class="chip" data-v="1">In office</span><span class="chip" data-v="2">Remote</span><span class="chip" data-v="3">Hybrid</span></div></div>
+<div class="grp"><div>Experience level</div><div class="chips" data-multi="lv">
+<span class="chip" data-v="1">Intern</span><span class="chip" data-v="2">Entry level</span><span class="chip" data-v="3">Associate</span><span class="chip" data-v="4">Mid-Senior</span><span class="chip" data-v="5">Director</span><span class="chip" data-v="6">Executive</span></div></div>
+<div class="grp"><label><input type="checkbox" id="enrich" checked> Also get the full job description and recruiter name <span class="hint">(slower, but much more useful)</span></label></div>
+</details></div>
+
+<button class="big" id="go">Find jobs</button>
+
+<div class="card" id="out" style="display:none;margin-top:16px">
+<div id="msg"></div><div class="bar spin" id="barw"><i id="pb"></i></div>
+<button class="btn2" id="stopb">Stop and save what we have so far</button>
+<div id="res"></div></div>
+
+<div class="foot">Runs only on your computer. <button class="link" id="quit">Close the app</button></div>
+</div><script>
+const $=id=>document.getElementById(id);
+let tags=[],rid,t;
+const esc=x=>String(x||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function drawTags(){$('tags').innerHTML=tags.map((x,i)=>`<span class="chip tag" data-i="${i}">${esc(x)}</span>`).join('')}
+function addTag(){const v=$('kw').value.replace(/,/g,' ').trim();if(v&&!tags.includes(v))tags.push(v);$('kw').value='';drawTags()}
+$('kw').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===','){e.preventDefault();addTag()}});
+$('kw').addEventListener('blur',addTag);
+$('tags').onclick=e=>{const i=e.target.dataset.i;if(i!==undefined){tags.splice(i,1);drawTags()}};
+['Remote','India','United States','United Kingdom','Bengaluru','Mumbai','Delhi'].forEach(l=>{
+ $('locchips').insertAdjacentHTML('beforeend',`<span class="chip">${l}</span>`)});
+$('locchips').onclick=e=>{if(e.target.classList.contains('chip'))$('loc').value=e.target.textContent};
+document.querySelectorAll('[data-single] .chip').forEach(c=>c.onclick=()=>{
+ c.parentNode.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));c.classList.add('on')});
+document.querySelectorAll('[data-multi] .chip').forEach(c=>c.onclick=()=>c.classList.toggle('on'));
+document.querySelectorAll('#size .opt').forEach(o=>o.onclick=()=>{
+ document.querySelectorAll('#size .opt').forEach(x=>x.classList.remove('on'));o.classList.add('on')});
+const multi=k=>[...document.querySelectorAll(`[data-multi=${k}] .chip.on`)].map(x=>x.dataset.v);
+$('go').onclick=async()=>{
+ addTag();
+ if(!tags.length){alert('Please type a job title first (step 1).');$('kw').focus();return}
+ const r=await fetch('/start',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+  keywords:tags.join(','),location:$('loc').value,pages:document.querySelector('[name=sz]:checked').value,
+  posted:document.querySelector('[data-single=posted] .chip.on').dataset.v,
+  job_types:multi('jt'),workplace:multi('wt'),levels:multi('lv'),enrich:$('enrich').checked})});
+ const d=await r.json();if(d.error){alert(d.error);return}
+ rid=d.id;$('out').style.display='block';$('res').innerHTML='';$('go').disabled=true;$('go').textContent='Working... please keep this window open';
+ $('stopb').style.display='';$('barw').className='bar spin';
+ $('out').scrollIntoView({behavior:'smooth'});t=setInterval(poll,1500);poll()};
+$('stopb').onclick=()=>{fetch('/stop/'+rid,{method:'POST'});$('msg').textContent='Stopping...'};
+$('quit').onclick=async()=>{if(confirm('Close the app?')){await fetch('/quit',{method:'POST'});document.body.innerHTML='<p style="text-align:center;margin-top:80px">App closed. You can close this tab.</p>'}};
+async function poll(){
+ let s;try{s=await (await fetch('/status/'+rid)).json()}catch(e){return}
+ $('msg').textContent=s.msg||'';
+ if(s.progress){$('barw').className='bar';$('pb').style.width=s.progress*100+'%'}
+ if(!s.done)return;
+ clearInterval(t);$('go').disabled=false;$('go').textContent='Find jobs';$('stopb').style.display='none';
+ $('barw').className='bar';$('pb').style.width='100%';
+ if(s.error){$('msg').innerHTML='<span class="err">Something went wrong: '+esc(s.error)+'</span>';return}
+ if(!s.file){$('msg').innerHTML='<span class="err">'+esc(s.msg)+'</span>';return}
+ $('msg').innerHTML='<span class="ok">Found '+s.count+' jobs</span>';
+ $('res').innerHTML='<p><a href="/download/'+s.file+'"><button class="big" style="width:auto;padding:12px 28px">Download spreadsheet</button></a></p>'+
+ '<div class="hint">Open it with Excel or Google Sheets. A copy is also saved in the "results" folder next to this app.</div>'+
+ '<table><tr><th>Job</th><th>Company</th><th>Location</th><th></th></tr>'+(s.jobs||[]).map(j=>
+ '<tr><td>'+esc(j.job_title)+'</td><td>'+esc(j.company_name)+'</td><td>'+esc(j.job_location)+'</td><td><a target=_blank href="'+esc(j.job_url)+'">Open</a></td></tr>').join('')+'</table>'}
+</script></body></html>

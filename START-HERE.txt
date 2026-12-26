@@ -1,0 +1,13 @@
+LinkedIn Job Finder - how to use
+================================
+1. One-time: install Python from https://www.python.org/downloads/
+   (Windows: tick "Add Python to PATH" on the first screen of the installer.)
+2. Open this folder and double-click:
+     Mac:      start.command   (if Mac blocks it: right-click > Open > Open)
+     Windows:  start.bat
+   The first time takes 1-2 minutes to set itself up.
+3. Your browser opens the app. Type a job title, a place, click "Find jobs".
+4. When done, click "Download spreadsheet". Open it in Excel or Google Sheets.
+
+To stop: click "Close the app" at the bottom of the page.
+Nothing is uploaded anywhere; it all runs on your computer.
